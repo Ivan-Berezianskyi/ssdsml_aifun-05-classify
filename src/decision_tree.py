@@ -17,6 +17,8 @@ def read_csv(file_path: str) -> pd.DataFrame:
     pd.DataFrame: Loaded data.
     """
 
+    data = pd.read_csv(file_path)
+
     return data
 
 
@@ -33,6 +35,12 @@ def train_decision_tree(X: np.array, y: np.array, max_depth: int = None) -> Deci
     DecisionTreeClassifier: Trained Decision Tree model.
     """
 
+    model = DecisionTreeClassifier()
+    if max_depth:
+        model.max_depth = max_depth
+
+    model.fit(X, y)
+
     return model
 
 
@@ -47,6 +55,10 @@ def evaluate_model(y_true: np.array, y_pred: np.array) -> dict:
     Returns:
     dict: Evaluation metrics (accuracy, precision, recall, F1-score).
     """
+    accuracy = accuracy_score(y_true, y_pred)
+    precision = precision_score(y_true, y_pred)
+    recall = recall_score(y_true, y_pred)
+    f1 = f1_score(y_true, y_pred)
 
     return {"Accuracy": accuracy, "Precision": precision, "Recall": recall, "F1-Score": f1}
 
@@ -90,7 +102,7 @@ if __name__ == "__main__":
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
     # Step 5: Train the Decision Tree model
-    model = train_decision_tree(X_train, y_train, max_depth=3)
+    model = train_decision_tree(X_train, y_train, max_depth=4)
 
     # Step 6: Evaluate the model
     y_pred = model.predict(X_test)
